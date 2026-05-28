@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Clients Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    color:#111;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#000;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff6a00;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin:0 18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff6a00;
+}
+
+.quote-btn{
+    background:#ff6a00;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.quote-btn:hover{
+    background:#fff;
+    color:#000;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:
+    linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600');
+
+    background-size:cover;
+    background-position:center;
+
+    padding:140px 7%;
+    color:#fff;
+}
+
+.hero-small{
+    color:#ff6a00;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:60px;
+    max-width:700px;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:700px;
+    color:#ccc;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    background:#ff6a00;
+    color:#fff;
+    padding:15px 30px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    background:#fff;
+    color:#000;
+}
+
+.secondary-btn{
+    border:2px solid #ff6a00;
+    color:#fff;
+    padding:15px 30px;
+    border-radius:10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.secondary-btn:hover{
+    background:#ff6a00;
+}
+
+/* ================= COUNTER ================= */
+
+.counter{
+    background:#ff6a00;
+    padding:60px 7%;
+}
+
+.counter-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    text-align:center;
+    color:#fff;
+}
+
+.counter-box h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.counter-box p{
+    font-size:18px;
+}
+
+/* ================= CLIENT SECTION ================= */
+
+.clients{
+    padding:100px 7%;
+    background:#fff;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title span{
+    color:#ff6a00;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.section-title h2{
+    font-size:50px;
+    margin-top:10px;
+}
+
+.section-title p{
+    color:#666;
+    margin-top:15px;
+}
+
+/* ================= SECTOR CARD ================= */
+
+.sector-card{
+    background:#fff;
+    border-radius:18px;
+    padding:40px;
+    margin-bottom:40px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    border-top:6px solid #ff6a00;
+    transition:0.4s;
+}
+
+.sector-card:hover{
+    transform:translateY(-5px);
+}
+
+.sector-header{
+    margin-bottom:35px;
+}
+
+.sector-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.sector-icon{
+    width:75px;
+    height:75px;
+    border-radius:14px;
+    background:#ff6a00;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+}
+
+.sector-info h3{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.sector-info p{
+    color:#666;
+}
+
+/* ================= LOGO GRID ================= */
+
+.logo-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+}
+
+.logo-box{
+    height:120px;
+    border:1px solid #eee;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    font-weight:600;
+    color:#666;
+    transition:0.3s;
+}
+
+.logo-box:hover{
+    border-color:#ff6a00;
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(255,106,0,0.15);
+    color:#ff6a00;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    background:
+    linear-gradient(rgba(0,0,0,0.88),rgba(0,0,0,0.88)),
+    url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600');
+
+    background-size:cover;
+    background-position:center;
+
+    padding:100px 7%;
+    color:#fff;
+}
+
+.cta-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.cta h2{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    color:#ccc;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#000;
+    color:#fff;
+    padding:70px 7% 30px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-col h4{
+    color:#ff6a00;
+    margin-bottom:25px;
+}
+
+.footer-col a{
+    display:block;
+    color:#ccc;
+    text-decoration:none;
+    margin-bottom:12px;
+    transition:0.3s;
+}
+
+.footer-col a:hover{
+    color:#ff6a00;
+}
+
+.bottom-footer{
+    margin-top:50px;
+    border-top:1px solid #222;
+    padding-top:20px;
+    text-align:center;
+    color:#777;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:991px){
+
+.logo-grid{
+    grid-template-columns:repeat(3,1fr);
+}
+
+.counter-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.footer-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:20px;
+}
+
+nav{
+    display:none;
+}
+
+.logo-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.counter-grid{
+    grid-template-columns:1fr;
+}
+
+.footer-grid{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:34px;
+}
+
+.section-title h2{
+    font-size:34px;
+}
+
+.cta h2{
+    font-size:34px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+NIM<span>BUS</span>
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">Clients</a>
+<a href="#">Contact</a>
+</nav>
+
+<a href="#" class="quote-btn">Get Quote</a>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-small">OUR CLIENTS</div>
+
+<h1>Trusted Across Critical Sectors</h1>
+
+<p>
+We proudly serve airports, metro systems, railways,
+industries, hospitals, residential and commercial sectors
+with professional security and facility management solutions.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#" class="primary-btn">View Clients</a>
+
+<a href="#" class="secondary-btn">Contact Us</a>
+
+</div>
+
+</section>
+
+<!-- ================= COUNTER ================= -->
+
+<section class="counter">
+
+<div class="counter-grid">
+
+<div class="counter-box">
+<h2>500+</h2>
+<p>Clients</p>
+</div>
+
+<div class="counter-box">
+<h2>20+</h2>
+<p>Years Experience</p>
+</div>
+
+<div class="counter-box">
+<h2>10000+</h2>
+<p>Workforce</p>
+</div>
+
+<div class="counter-box">
+<h2>24/7</h2>
+<p>Support</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CLIENTS SECTION ================= -->
+
+<section class="clients">
+
+<div class="section-title">
+
+<span>OUR SECTORS</span>
+
+<h2>Industries We Serve</h2>
+
+<p>
+Serving mission-critical sectors with trusted integrated services.
+</p>
+
+</div>
+
+<!-- REPEATABLE SECTOR -->
+
+<script>
+const sectors = [
+["✈","Airports"],
+["🚇","Metro"],
+["🚆","Railway"],
+["🏭","Industries"],
+["🏥","Hospitals"],
+["🏢","Residential"],
+["🏙","Corporates"],
+["🛢","Refinery"],
+["🏬","Commercial"],
+["🎓","Institutes"]
+];
+
+document.write(
+sectors.map(sector => `
+<div class="sector-card">
+
+<div class="sector-header">
+
+<div class="sector-left">
+
+<div class="sector-icon">${sector[0]}</div>
+
+<div class="sector-info">
+<h3>${sector[1]}</h3>
+<p>Professional integrated support and security services.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="logo-grid">
+
+<div class="logo-box">Logo 1</div>
+<div class="logo-box">Logo 2</div>
+<div class="logo-box">Logo 3</div>
+<div class="logo-box">Logo 4</div>
+<div class="logo-box">Logo 5</div>
+<div class="logo-box">Logo 6</div>
+<div class="logo-box">Logo 7</div>
+<div class="logo-box">Logo 8</div>
+<div class="logo-box">Logo 9</div>
+<div class="logo-box">Logo 10</div>
+
+</div>
+
+</div>
+`).join('')
+);
+</script>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+<div class="cta-content">
+
+<div>
+
+<h2>Let’s Build Long-Term Partnerships</h2>
+
+<p>
+Join leading organizations across India that trust us for professional services.
+</p>
+
+</div>
+
+<a href="#" class="primary-btn">Contact Us</a>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div class="footer-col">
+
+<h4>About</h4>
+
+<p style="color:#ccc; line-height:1.8;">
+Professional integrated security and facility management company.
+</p>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Quick Links</h4>
+
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">Clients</a>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Services</h4>
+
+<a href="#">Security Services</a>
+<a href="#">Facility Management</a>
+<a href="#">Housekeeping</a>
+<a href="#">Maintenance</a>
+
+</div>
+
+<div class="footer-col">
+
+<h4>Contact</h4>
+
+<a href="#">info@company.com</a>
+<a href="#">+91 9876543210</a>
+<a href="#">New Delhi, India</a>
+
+</div>
+
+</div>
+
+<div class="bottom-footer">
+© 2026 All Rights Reserved.
+</div>
+
+</footer>
+
+</body>
+</html>
